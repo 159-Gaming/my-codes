@@ -12,7 +12,7 @@
 
         body {
             display: flex;
-            font-family: 'plau', sans-serif;    
+            font-family: 'plau', sans-serif;
         }
 
         .header {
@@ -152,6 +152,7 @@
             background-color: rgb(34, 20, 12);
             justify-content: center;
             align-items: center;
+            cursor: pointer;
         }
 
         .menu-lines {
@@ -175,7 +176,45 @@
             background-color: bisque;
             display: flex;
             position: absolute;
-            top: 80px; 
+            top: 80px;
+            z-index: -4;
+        }
+
+        .mb-cover {
+            width: 1200px;
+            height: 2000px;
+            background-color: bisque;
+            position: fixed;
+            border: 1px rgb(34, 20, 12);
+            border-style: dashed;
+            right: 100px;
+            top: -1300px;
+            rotate: 45deg;
+            z-index: -3;
+        }
+
+        .mbc1 {
+            width: 800px;
+            height: 800px;
+            border: 1px rgb(34, 20, 12);
+            border-style: dashed;
+            border-radius: 50%;
+            position: fixed;
+            right: 150px;
+            top: 50px;
+            z-index: -4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mbc2 {
+            width: 600px;
+            height: 600px;
+            border: 1px rgb(34, 20, 12);
+            border-style: dashed;
+            border-radius: 50%;
+            position: fixed;
         }
     </style>
 </head>
@@ -226,8 +265,12 @@
         </div>
     </div>
     <div class="main-page">
+        <div style="width: 550px;height: 500px;background-color: bisque;position: fixed;left: -50px;top: 100px;"></div>
+        <div style="width: 100%;height: 50px;background-color: bisque;position: fixed;;top: 0;"></div>
         <div class="base">
-            <div class="mpc1">
+            <div class="mb-cover"></div>
+            <div class="mbc1">
+                <div class="mbc2"></div>
             </div>
         </div>
     </div>
