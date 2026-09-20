@@ -5,145 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        @font-face {
-            font-family: 'plau';
-            src: url('https://raw.githubusercontent.com/159-Gaming/my-codes/main/fonts/PlauTest-Regular.otf') format('opentype');
+        body {
+            background-color: rgb(39, 39, 39);
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
         }
-
-        .body{
-            background-color: rgb(39, 37, 37);
-        }
-
-        .main{
-            display: flex;
-            justify-content: center;
+        .main {
+            display:flex;
+            flex-direction: column;
+            justify-content: space-around;
             align-items: center;
-            flex-direction: column;
-        }
-
-        .head{
-            display: flex;
-            width: fit-content;
-            height:auto;
-            color: white;
-            border: 3px solid white;
-            font-size: 30px;
-            border-radius: 20px;
-            padding: 4px 20px;
-            font-family: 'plau', sans-serif;
-        }
-
-        .content{
-            display: flex;
-            justify-content: center;
-            width: 100%;
-            height: 500px;
-            margin-top: 20px;
-            flex-direction: column;
-        }
-
-        .data{
-            display: flex;
-            width: 100%;
-            justify-content: center;
-        }
-
-        .function{
-            display: flex;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .content form{
-            display: flex;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .input{
-            width: 100%;
+            flex-wrap: wrap;
+            width: 90vw;
+            margin: 0 auto;
             height: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 30px white;
+            margin-top: 5vw;
+            padding: 20px;
         }
 
-        #code{
-            width: 90%;
-            height: 400px;
-            background-color: rgb(39, 37, 37);
-            color: white;
-            font-size: 20px;
-            font-family: 'plau', sans-serif;
-            border: 3px solid white;
-            resize: none;
-            border-radius: 20px;
+        .heading {
+            width: 30%;
+            text-align: center;
+            margin: 20px auto;
+            font-size: 40px;
+            text-transform: uppercase;
+            font-weight:300;
+        }
+
+        .product {
+            width: 95%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+        }
+
+        .product-card {
+            width: 450px;
+            height: 875px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             padding: 10px;
+            font-size: 25px;
+            box-shadow: 0px 0px 10px cornflowerblue;
+            border-radius: 20px;
         }
 
-        #canvas{
+        .product-card img {
             height: 400px;
-            padding: 10px;
-            border: 3px solid white;
+            width: 400px;
             border-radius: 20px;
         }
 
-        #run-code{
-            width: fit-content;
-            height: auto;
-            margin-top: 20px;
-            background-color: rgb(39, 37, 37);
-            color: white;
-            font-size: 20px;
-            font-family: 'plau', sans-serif;
-            border: 3px solid white;
-            border-radius: 20px;
-            padding: 5px 15px;
+        .discription {
+            height: 80px;
+            width:450px;
+            word-wrap: normal;
+            text-align: center;
         }
 
-        #run-code:hover{
-            background-color: white;
-            color: rgb(39, 37, 37);
-        }
-
-        #run-code:active{
-            background-color: rgb(39, 37, 37);
-            color: yellow;
-            border : 3px solid yellow;
+        .buy {
+            height: 30px;
+            width: 300px;
+            box-shadow: 0px 0px 50px cornflowerblue;
+            border-radius: 15px;
         }
     </style>
 </head>
-<body class="body">
+<body>
     <div class="main">
-        <div class="head">Welcome to code area</div>
-        <div class="content">
-            <div class="data">
-                <form>
-                    <div class="input">
-                        <textarea id="code" placeholder="Write your code here..."></textarea>
-                    </div>
-                </form>
-                <div class="output">
-                    <iframe id="canvas"></iframe>
-                </div>
+        <div class="heading">my Products</div>
+        <div class="product">
+            <div class="product-card">
+                <h2>Headphones</h2>
+                <img src="https://m.media-amazon.com/images/I/610ub5kytVL.jpg">
+                <p class="discription">Headphones with high base and anc.</p>
+                <p class="price">Price: ₹9999</p>
+                <button class="buy">Buy Now</button>
             </div>
-            <div class="function">
-                <button id="run-code" type="button" onclick="coderuner()">Run Code</button>
+            <div class="product-card">
+                <h2>Smartphone</h2>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpeMcvJgn034cOrhWfPdEw8Tn2Ft5SSWTrOLbRqkRmCPBzRhAo1lBK_k4&s=10">
+                <p class="discription">This is foldable smartphone with amazing features.</p>
+                <p class="price">Price: ₹29999</p>
+                <button class="buy">Buy Now</button>
             </div>
         </div>
     </div>
-    <script>
-        const runcode = document.getElementById("run-code");
-        const codearea = document.getElementById("code");
-        const canvas = document.getElementById("canvas");
-        const output = document.querySelector(".output");
-        const input = document.querySelector(".input");
-
-        const coderuner = function(){
-            canvas.srcdoc = codearea.value;
-        }
-
-        runcode.onclick = function(){
-            output.innerHTML = `<iframe id="canvas" srcdoc="${codearea.value}" style="background-color: white;border: 3px solid yellow;border-radius: 20px;"></iframe>`;
-            input.innerHTML = `<textarea id="code" placeholder="Write your code here..." style="border: 3px solid yellow;border-radius: 20px;height: 400px;width: 90%;"></textarea>`;
-        }
-    </script>
 </body>
 </html>
